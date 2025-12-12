@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Frontend.MAUI.ChatPage"
+             BackgroundColor="#1E1E1E"
+             Shell.NavBarIsVisible="False"
+             Title="otAIku Chat">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" BackgroundColor="#2D2D30" Padding="20,15" StrokeThickness="0">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <!-- Botón Volver -->
+                <Border Grid.Column="0" HorizontalOptions="Start" Stroke="#9B59B6" StrokeThickness="2" 
+                        BackgroundColor="#2D1F3D" Padding="15,8">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8"/>
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnVolverClicked"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="← VOLVER" TextColor="#9B59B6" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                </Border>
+                
+                <!-- Título centrado -->
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                    <Label Text="otAIku" FontSize="22" FontAttributes="Bold" TextColor="White" HorizontalTextAlignment="Center"/>
+                    <Label Text="Asistente de Anime Manager" FontSize="11" TextColor="#888" HorizontalTextAlignment="Center"/>
+                </VerticalStackLayout>
+                
+                <!-- Botón Nuevo Chat -->
+                <Border Grid.Column="2" HorizontalOptions="End" Stroke="#E67E22" StrokeThickness="2" 
+                        BackgroundColor="#3D2A1F" Padding="15,8">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="8"/>
+                    </Border.StrokeShape>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnNuevoChatClicked"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="NUEVO CHAT" TextColor="#E67E22" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Área de mensajes -->
+        <ScrollView x:Name="scrollMessages" Grid.Row="1" Margin="15,10">
+            <VerticalStackLayout x:Name="messagesContainer" Spacing="12"/>
+        </ScrollView>
+
+        <!-- Input Area -->
+        <Border Grid.Row="2" BackgroundColor="#2D2D30" Padding="15,12" StrokeThickness="0">
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <!-- Campo de texto -->
+                <Border Grid.Column="0" BackgroundColor="#1E1E1E" Stroke="#404040" StrokeThickness="1" Padding="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10"/>
+                    </Border.StrokeShape>
+                    <Entry x:Name="txtMessage" 
+                           Placeholder="Escribe tu mensaje..." 
+                           PlaceholderColor="#666" 
+                           TextColor="White" 
+                           BackgroundColor="Transparent"
+                           FontSize="15"
+                           HeightRequest="50"
+                           VerticalTextAlignment="Center"
+                           Margin="15,0"
+                           Completed="OnMessageCompleted"/>
+                </Border>
+                
+                <!-- Botón Enviar -->
+                <Border Grid.Column="1" BackgroundColor="#0D8BF0" Padding="25,12" HeightRequest="50" StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="10"/>
+                    </Border.StrokeShape>
+                    <Border.Shadow>
+                        <Shadow Brush="#0D8BF0" Offset="0,4" Radius="12" Opacity="0.4"/>
+                    </Border.Shadow>
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Tapped="OnEnviarClicked"/>
+                    </Border.GestureRecognizers>
+                    <Label Text="ENVIAR" TextColor="White" FontSize="14" FontAttributes="Bold" 
+                           HorizontalOptions="Center" VerticalOptions="Center"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Loading Overlay -->
+        <Grid x:Name="loadingOverlay" Grid.RowSpan="3" BackgroundColor="#CC1E1E1E" IsVisible="False">
+            <Border HorizontalOptions="Center" VerticalOptions="Center" 
+                    BackgroundColor="#2D2D30" Padding="30,25" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,8" Radius="20" Opacity="0.5"/>
+                </Border.Shadow>
+                <VerticalStackLayout Spacing="15" HorizontalOptions="Center">
+                    <ActivityIndicator IsRunning="True" Color="#9B59B6" HeightRequest="40" WidthRequest="40"/>
+                    <Label Text="otAIku está pensando..." TextColor="White" FontSize="14" FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Frontend.MAUI.RegisterPage"
+             BackgroundColor="#1E1E1E"
+             Shell.NavBarIsVisible="False"
+             Title="Register">
+
+    <ScrollView>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Border BackgroundColor="#252526" StrokeThickness="0" Margin="20" Padding="40" 
+                    VerticalOptions="Center" HorizontalOptions="Center" WidthRequest="380">
+
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="16"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,10" Radius="30" Opacity="0.6"/>
+                </Border.Shadow>
+
+                <VerticalStackLayout Spacing="0">
+                    <Image Source="logo.png" HeightRequest="90" WidthRequest="90" HorizontalOptions="Center" Margin="0,0,0,25" Aspect="AspectFit"/>
+
+                    <Label Text="CREAR CUENTA" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center" Margin="0,0,0,8"/>
+                    <Label Text="Únete a Anime Manager" FontSize="14" TextColor="#999999" HorizontalOptions="Center" Margin="0,0,0,35"/>
+
+                    <Label Text="NUEVO USUARIO" TextColor="#AAAAAA" FontSize="11" FontAttributes="Bold" Margin="0,0,0,6"/>
+                    <Border Stroke="#3E3E42" StrokeThickness="1" BackgroundColor="#333337" HeightRequest="45" Margin="0,0,0,20">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtUser" TextColor="White" Margin="15,0" BackgroundColor="Transparent" Placeholder="Elige un nombre" PlaceholderColor="#666" VerticalOptions="Center" HorizontalOptions="Fill"/>
+                    </Border>
+
+                    <Label Text="CONTRASEÑA" TextColor="#AAAAAA" FontSize="11" FontAttributes="Bold" Margin="0,0,0,6"/>
+                    <Border Stroke="#3E3E42" StrokeThickness="1" BackgroundColor="#333337" HeightRequest="45" Margin="0,0,0,30">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Entry x:Name="txtPass" IsPassword="True" TextColor="White" Margin="15,0" BackgroundColor="Transparent" Placeholder="Mínimo 4 cáracteres" PlaceholderColor="#666" VerticalOptions="Center" HorizontalOptions="Fill"/>
+                    </Border>
+
+                    <Button x:Name="btnRegister" Text="REGISTRARSE" BackgroundColor="#27AE60" TextColor="White" FontAttributes="Bold" FontSize="14" HeightRequest="50" CornerRadius="6" Clicked="OnRegisterClicked"/>
+
+                    <HorizontalStackLayout HorizontalOptions="Center" Spacing="6" Margin="0,25,0,5">
+                        <Label Text="¿Ya tienes cuenta?" TextColor="#AAAAAA" FontSize="13"/>
+                        <Label Text="Inicia sesión" TextColor="#3498DB" FontAttributes="Bold" FontSize="13">
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnBackClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </HorizontalStackLayout>
+
+                    <Label x:Name="lblError" TextColor="#E74C3C" FontSize="12" HorizontalOptions="Center" HorizontalTextAlignment="Center" Margin="0,15,0,0"/>
+                    <ActivityIndicator x:Name="loading" IsRunning="False" Color="#27AE60" HeightRequest="30" Margin="0,5,0,0"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+    </ScrollView>
+</ContentPage>

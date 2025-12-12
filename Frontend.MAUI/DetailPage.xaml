@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Frontend.MAUI.DetailPage"
+             BackgroundColor="#121212"
+             Shell.NavBarIsVisible="False" 
+             Title="Detalles">
+
+    <Grid RowDefinitions="*, Auto">
+
+        <Grid Grid.Row="0">
+            <Image Source="{Binding ImageUrl, TargetNullValue='logo.png'}" Aspect="AspectFill" Opacity="0.35" VerticalOptions="Start" HeightRequest="450"/>
+
+            <BoxView VerticalOptions="Start" HeightRequest="450">
+                <BoxView.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#CC121212" Offset="0.0"/>
+                        <GradientStop Color="#121212" Offset="1.0"/>
+                    </LinearGradientBrush>
+                </BoxView.Background>
+            </BoxView>
+
+            <ScrollView>
+                <VerticalStackLayout Spacing="25" Padding="25,50,25,40">
+
+                    <Grid ColumnDefinitions="160, *" ColumnSpacing="25">
+                        <Border Grid.Column="0" StrokeThickness="0" HeightRequest="240" WidthRequest="160" VerticalOptions="Start">
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,12" Radius="25" Opacity="0.8"/>
+                            </Border.Shadow>
+                            <Image Source="{Binding ImageUrl, TargetNullValue='logo.png'}" Aspect="AspectFill"/>
+                        </Border>
+
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="End" Spacing="10">
+                            <Label Text="{Binding Title}" TextColor="White" FontSize="28" FontAttributes="Bold" LineHeight="1.1"/>
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="★" TextColor="#F1C40F" FontSize="24" VerticalOptions="Center"/>
+                                <Label Text="{Binding Score}" TextColor="#F1C40F" FontSize="24" FontAttributes="Bold" VerticalOptions="Center"/>
+                                <Label Text="/ 10" TextColor="#888" FontSize="16" VerticalOptions="End" Margin="0,0,0,3"/>
+                            </HorizontalStackLayout>
+                            <Border BackgroundColor="{Binding StatusColor}" StrokeThickness="0" HorizontalOptions="Start" Padding="12,6">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6"/>
+                                </Border.StrokeShape>
+                                <Label Text="{Binding Status}" TextColor="White" FontSize="12" FontAttributes="Bold" TextTransform="Uppercase"/>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Border BackgroundColor="#252526" StrokeThickness="0" Padding="20" Margin="0,15">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="15">
+
+                            <Grid ColumnDefinitions="*,*,*">
+                                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center">
+                                    <Label Text="AÑO" TextColor="#999" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                    <Label Text="{Binding ReleasedYear}" TextColor="White" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center">
+                                    <Label Text="TIPO" TextColor="#999" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                    <Label Text="{Binding Type}" TextColor="White" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center">
+                                    <Label Text="EPISODIOS" TextColor="#999" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                    <Label Text="{Binding Episodes, TargetNullValue='?'}" TextColor="White" FontSize="15" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                            <BoxView HeightRequest="1" Color="#444" Margin="10,0"/>
+
+                            <Grid ColumnDefinitions="*,*">
+                                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Start" Padding="10,0,0,0">
+                                    <Label Text="GÉNEROS" TextColor="#999" FontSize="11" FontAttributes="Bold"/>
+                                    <Label Text="{Binding Genres, TargetNullValue='-'}" TextColor="#DDD" FontSize="13" LineBreakMode="WordWrap"/>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" HorizontalOptions="End" Padding="0,0,10,0">
+                                    <Label Text="ESTUDIO" TextColor="#999" FontSize="11" FontAttributes="Bold" HorizontalOptions="End"/>
+                                    <Label Text="{Binding Studios, TargetNullValue='-'}" TextColor="#DDD" FontSize="13" HorizontalTextAlignment="End"/>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="SINOPSIS" TextColor="#2980B9" FontSize="16" FontAttributes="Bold"/>
+                        <Label Text="{Binding Description, TargetNullValue='No hay descripción disponible.'}" TextColor="#E0E0E0" FontSize="16" LineHeight="1.5"/>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+        </Grid>
+
+        <Button Grid.Row="1" 
+                x:Name="btnVolver"
+                Text="VOLVER AL CATÁLOGO" 
+                BackgroundColor="#333" 
+                TextColor="White" 
+                FontSize="14" 
+                FontAttributes="Bold" 
+                HeightRequest="55" 
+                CornerRadius="10" 
+                Margin="25,0,25,30"
+                Clicked="BtnVolver_Clicked"/>
+
+    </Grid>
+</ContentPage>

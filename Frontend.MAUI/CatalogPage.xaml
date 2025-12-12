@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:ffimageloading="clr-namespace:FFImageLoading.Maui;assembly=FFImageLoading.Maui"
+             x:Class="Frontend.MAUI.CatalogPage"
+             BackgroundColor="#1E1E1E"
+             Shell.NavBarIsVisible="False"
+             Title="Catálogo">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="20,25,20,15" ColumnDefinitions="Auto,*,Auto">
+            <Border Grid.Column="0" HorizontalOptions="Start" Stroke="#2980B9" StrokeThickness="2" BackgroundColor="#1A3A52" Padding="15,8">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnInicioClicked"/>
+                </Border.GestureRecognizers>
+                <Label Text="INICIO" TextColor="#2980B9" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+            </Border>
+
+            <Label Grid.Column="1" Text="ANIME MANAGER" FontSize="24" FontAttributes="Bold" TextColor="White" VerticalOptions="Center" HorizontalOptions="Center"/>
+
+            <Border Grid.Column="2" HorizontalOptions="End" Stroke="#E74C3C" StrokeThickness="2" BackgroundColor="#2D1A1A" Padding="15,8">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnLogoutClicked"/>
+                </Border.GestureRecognizers>
+                <Label Text="SALIR" TextColor="#E74C3C" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+            </Border>
+        </Grid>
+
+        <Border Grid.Row="1" Margin="20,0,20,15" StrokeThickness="0" BackgroundColor="#2D2D30" HeightRequest="50">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="10"/>
+            </Border.StrokeShape>
+            <SearchBar x:Name="txtSearch" Placeholder="Buscar anime..." PlaceholderColor="#888" TextColor="White" 
+                       SearchButtonPressed="OnSearchPressed" BackgroundColor="Transparent" CancelButtonColor="#888" VerticalOptions="Center"/>
+        </Border>
+
+        <CollectionView x:Name="cvAnimes" Grid.Row="2" Margin="15,0" 
+                        SelectionMode="Single" 
+                        SelectionChanged="OnSelectionChanged"
+                        ItemsUpdatingScrollMode="KeepScrollOffset"
+                        BackgroundColor="#1E1E1E">
+
+            <CollectionView.ItemsLayout>
+                <GridItemsLayout x:Name="glAnimes" Orientation="Vertical" Span="2" VerticalItemSpacing="15" HorizontalItemSpacing="15"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border StrokeThickness="0" BackgroundColor="#252526" HeightRequest="280">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12"/>
+                        </Border.StrokeShape>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="75"/>
+                            </Grid.RowDefinitions>
+
+                            <ffimageloading:CachedImage Grid.Row="0" Grid.RowSpan="2" 
+                                                        Source="{Binding ImageUrl}" 
+                                                        Aspect="AspectFill"
+                                                        DownsampleToViewSize="True"
+                                                        ErrorPlaceholder="logo.png"
+                                                        CacheType="Memory"
+                                                        CacheDuration="1"
+                                                        RetryCount="2"
+                                                        RetryDelay="100"
+                                                        FadeAnimationEnabled="False"
+                                                        BackgroundColor="#252526"/>
+
+                            <BoxView Grid.Row="1" Color="Black" Opacity="0.85"/>
+
+                            <Border Grid.Row="0" HorizontalOptions="End" VerticalOptions="Start" Margin="10" BackgroundColor="#E6000000" Padding="8,4" StrokeThickness="0">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="6"/>
+                                </Border.StrokeShape>
+                                <Label Text="{Binding Score, StringFormat='★ {0}'}" TextColor="#F1C40F" FontSize="12" FontAttributes="Bold"/>
+                            </Border>
+
+                            <VerticalStackLayout Grid.Row="1" Padding="10" VerticalOptions="Center" Spacing="3">
+                                <Label Text="{Binding Title}" TextColor="White" FontSize="14" FontAttributes="Bold" LineBreakMode="TailTruncation" MaxLines="2" HorizontalTextAlignment="Start"/>
+                                <Label Text="{Binding ReleasedYear}" TextColor="#BBB" FontSize="12" HorizontalTextAlignment="Start"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.Footer>
+                <StackLayout x:Name="footerLayout" Padding="15,20,15,30" Spacing="8" IsVisible="False">
+                    <Border x:Name="btnCargarMas" HorizontalOptions="Center" Stroke="#2980B9" StrokeThickness="2" BackgroundColor="#1A3A52" Padding="40,12">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="8"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="OnCargarMasClicked"/>
+                        </Border.GestureRecognizers>
+                        <Label x:Name="lblBotonTexto" Text="MOSTRAR MÁS" TextColor="#2980B9" FontSize="13" FontAttributes="Bold" VerticalOptions="Center"/>
+                    </Border>
+                    <Label x:Name="lblContador" Text="Cargando..." TextColor="#888" FontSize="11" HorizontalOptions="Center" HorizontalTextAlignment="Center"/>
+                </StackLayout>
+            </CollectionView.Footer>
+        </CollectionView>
+
+        <Grid x:Name="emptyStateView" Grid.Row="2" BackgroundColor="#1E1E1E" IsVisible="False">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="15">
+                <Label Text="🔍" FontSize="50" HorizontalTextAlignment="Center"/>
+                <Label Text="No se encontraron animes" TextColor="White" FontSize="18" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                <Button Text="RECARGAR TODO" BackgroundColor="#333" TextColor="White" HeightRequest="40" Margin="0,20,0,0" Clicked="OnRecargarClicked"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <Grid x:Name="loadingOverlay" Grid.Row="2" BackgroundColor="#1E1E1E" IsVisible="False">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="15">
+                <ActivityIndicator IsRunning="True" Color="#2980B9" HeightRequest="60" WidthRequest="60"/>
+                <Label Text="CARGANDO..." TextColor="#888" FontSize="12" FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Botones flotantes -->
+        <VerticalStackLayout Grid.Row="2" HorizontalOptions="End" VerticalOptions="End" 
+                             Margin="0,0,30,30" Spacing="12">
+            
+            <!-- Botón Agregar (solo Admin) -->
+            <Border x:Name="btnAddAdmin" 
+                    Stroke="#27AE60" StrokeThickness="2" BackgroundColor="#1A3320" 
+                    HeightRequest="50" WidthRequest="50"
+                    IsVisible="False">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="Black" Offset="0,4" Radius="10" Opacity="0.5"/>
+                </Border.Shadow>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAddClicked"/>
+                </Border.GestureRecognizers>
+                <Label Text="+" TextColor="#27AE60" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Border>
+            
+            <!-- Botón otAIku (siempre visible) -->
+            <Border x:Name="btnOtaiku" 
+                    Stroke="#9B59B6" StrokeThickness="2" BackgroundColor="#2D1F3D" 
+                    HeightRequest="50" Padding="15,0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Border.Shadow>
+                    <Shadow Brush="#9B59B6" Offset="0,4" Radius="12" Opacity="0.4"/>
+                </Border.Shadow>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnOtaikuClicked"/>
+                </Border.GestureRecognizers>
+                <Label Text="otAIku" TextColor="#9B59B6" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Border>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

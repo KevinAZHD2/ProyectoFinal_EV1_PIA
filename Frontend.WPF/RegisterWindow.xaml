@@ -1,0 +1,26 @@
+﻿<Window x:Class="Frontend.WPF.RegisterWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Anime Manager - Register" Height="550" Width="430"
+        Icon="icon.png"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip"
+        Background="{StaticResource FondoPrincipal}">
+
+    <Border Background="{StaticResource FondoSecundario}" CornerRadius="8" Margin="30" Padding="30" VerticalAlignment="Center">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.4" Color="Black"/>
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock Text="NUEVA CUENTA" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+            <Label Content="NOMBRE DE USUARIO"/>
+            <TextBox x:Name="txtUser"/>
+
+            <Label Content="CONTRASEÑA"/>
+            <PasswordBox x:Name="txtPass"/>
+
+            <Button Content="CREAR CUENTA" Background="{StaticResource VerdeAccion}" Margin="0,30,0,0" Height="45" IsDefault="True" Click="BtnRegistrar_Click"/>
+            <Button Content="Cancelar" Background="Transparent" Foreground="#AAAAAA" Margin="0,10,0,0" Click="BtnVolver_Click"/>
+        </StackPanel>
+    </Border>
+</Window>

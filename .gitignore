@@ -1,0 +1,75 @@
+
+# Visual Studio & .NET
+.vs/
+[Oo]bj/
+[Bb]in/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+*.cache
+*.force
+*.dll
+*.exe
+*.pdb
+*.lock.json
+project.lock.json
+.DS_Store
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+appsettings.Development.json
+appsettings.local.json
+secrets.json
+appsettings.Production.json
+
+# Keys and Certificates
+*.pem
+*.key
+*.pfx
+*.p12
+*.asc
+*.pub
+
+# Python / Virtual Environments (if used for scripts/AI)
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
+.env/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Nuget
+*.nuget.props
+*.nuget.targets
+packages/
+
+# MAUI / Mobile specific
+.DS_Store
+Thumbs.db
+
+# JetBrains Rider
+.idea/
+*.sln.iml

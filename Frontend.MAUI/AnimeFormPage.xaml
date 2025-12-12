@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Frontend.MAUI.AnimeFormPage"
+             BackgroundColor="#1E1E1E"
+             Shell.NavBarIsVisible="False"
+             Title="Editor">
+
+    <Grid RowDefinitions="Auto, *, Auto">
+
+        <Grid Grid.Row="0" Margin="20,25,20,10">
+            <Label x:Name="lblTituloVentana" Text="EDITAR ANIME" FontSize="20" FontAttributes="Bold" TextColor="White" HorizontalOptions="Center"/>
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="15" Padding="25">
+
+                <Label Text="TÍTULO" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="6"/>
+                    </Border.StrokeShape>
+                    <Entry x:Name="txtTitle" TextColor="White" Placeholder="Título del anime" PlaceholderColor="#555" VerticalOptions="Center"/>
+                </Border>
+
+                <Label Text="URL IMAGEN" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="6"/>
+                    </Border.StrokeShape>
+                    <Entry x:Name="txtImage" TextColor="White" Placeholder="http://..." PlaceholderColor="#555" VerticalOptions="Center"/>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                        <Label Text="PUNTUACIÓN" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                        <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="txtScore" Keyboard="Numeric" TextColor="White" Placeholder="Ej: 8.5" VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="5">
+                        <Label Text="AÑO SALIDA" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                        <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="txtYear" Keyboard="Numeric" TextColor="White" Placeholder="Ej: 2025" VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                        <Label Text="EPISODIOS" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                        <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="txtEpisodes" Keyboard="Numeric" TextColor="White" Placeholder="Ej: 12" VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="5">
+                        <Label Text="TIPO" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                        <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="txtType" TextColor="White" Placeholder="TV, Movie..." VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                        <Label Text="ESTADO" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                        <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="txtStatus" TextColor="White" Placeholder="Finished..." VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="5">
+                        <Label Text="ESTRENO (Premiered)" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                        <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="txtPremiered" TextColor="White" Placeholder="Winter 2025" VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15">
+                    <VerticalStackLayout Grid.Column="0" Spacing="5">
+                        <Label Text="GÉNEROS" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                        <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="txtGenres" TextColor="White" Placeholder="Action, Adventure..." VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="5">
+                        <Label Text="ESTUDIOS" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                        <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="45" Padding="10,0">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="6"/>
+                            </Border.StrokeShape>
+                            <Entry x:Name="txtStudios" TextColor="White" Placeholder="Madhouse, MAPPA..." VerticalOptions="Center"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Label Text="SINOPSIS" TextColor="#888" FontSize="11" FontAttributes="Bold"/>
+                <Border Stroke="#333" StrokeThickness="1" BackgroundColor="#252526" HeightRequest="120" Padding="10">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="6"/>
+                    </Border.StrokeShape>
+                    <Editor x:Name="txtDesc" TextColor="White" Placeholder="Escribe la sinopsis aquí..." AutoSize="TextChanges" VerticalOptions="Fill"/>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" ColumnSpacing="15" Padding="25,0,25,30" Margin="0,20,0,0">
+
+            <Border Grid.Column="0" Stroke="#E74C3C" StrokeThickness="2" BackgroundColor="#2D1A1A" Padding="0" HeightRequest="50">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCancelClicked"/>
+                </Border.GestureRecognizers>
+                <Label Text="CANCELAR" TextColor="#E74C3C" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Border>
+
+            <Border x:Name="btnGuardar" Grid.Column="1" Stroke="#27AE60" StrokeThickness="2" BackgroundColor="#1A3320" Padding="0" HeightRequest="50">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="8"/>
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnSaveClicked"/>
+                </Border.GestureRecognizers>
+                <Label Text="GUARDAR" TextColor="#27AE60" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>

@@ -1,0 +1,33 @@
+﻿<Window x:Class="Frontend.WPF.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Anime Manager - Login" Height="550" Width="430"
+        Icon="icon.png"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip"
+        Background="{StaticResource FondoPrincipal}">
+
+    <Border Background="{StaticResource FondoSecundario}" CornerRadius="8" Margin="30" Padding="30" VerticalAlignment="Center">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="20" ShadowDepth="5" Opacity="0.4" Color="Black"/>
+        </Border.Effect>
+        <StackPanel>
+            <TextBlock Text="TE DAMOS LA BIENVENIDA" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+            <TextBlock Text="Introduce tus credenciales" FontSize="14" Foreground="#AAAAAA" HorizontalAlignment="Center" Margin="0,0,0,30"/>
+
+            <Label Content="USUARIO"/>
+            <TextBox x:Name="txtUser"/>
+
+            <Label Content="CONTRASEÑA"/>
+            <PasswordBox x:Name="txtPass"/>
+
+            <Button x:Name="btnLogin" Content="INICIAR SESIÓN" Background="{StaticResource AzulAccion}" Margin="0,30,0,0" Height="45" IsDefault="True" Click="BtnLogin_Click"/>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+                <TextBlock Text="¿No tienes cuenta? " Foreground="#AAAAAA"/>
+                <TextBlock Text="Regístrate aquí" Foreground="{StaticResource AzulAccion}" FontWeight="Bold" Cursor="Hand" MouseLeftButtonUp="TxtRegister_Click"/>
+            </StackPanel>
+
+            <TextBlock x:Name="lblError" Foreground="{StaticResource RojoAccion}" HorizontalAlignment="Center" Margin="0,15,0,0" TextWrapping="Wrap" TextAlignment="Center"/>
+        </StackPanel>
+    </Border>
+</Window>

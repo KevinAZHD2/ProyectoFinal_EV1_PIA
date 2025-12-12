@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Backend.API/Backend.API.csproj" />
+  <Project Path="Frontend.Console/Frontend.Console.csproj" />
+  <Project Path="Frontend.MAUI/Frontend.MAUI.csproj" />
+  <Project Path="Frontend.WPF/Frontend.WPF.csproj" />
+  <Project Path="Shared.Models/Shared.Models.csproj" />
+</Solution>

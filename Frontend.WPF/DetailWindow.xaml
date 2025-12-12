@@ -1,0 +1,64 @@
+﻿<Window x:Class="Frontend.WPF.DetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Icon="icon.png"
+        Title="Anime Manager - Ficha Técnica" Height="650" Width="1000"
+        WindowStartupLocation="CenterScreen" ResizeMode="CanResizeWithGrip"
+        Background="{StaticResource FondoPrincipal}">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" MinWidth="350"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Background="Black" Margin="0">
+            <Image x:Name="imgPortada" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10"/>
+        </Border>
+
+        <ScrollViewer Grid.Column="1" Padding="30">
+            <StackPanel>
+                <TextBlock x:Name="lblTitulo" Text="TÍTULO DEL ANIME" FontSize="36" FontWeight="ExtraBold" 
+                           Foreground="{StaticResource TextoPrincipal}" TextWrapping="Wrap" Margin="0,0,0,15"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,25">
+                    <Border Background="{StaticResource VerdeAccion}" CornerRadius="4" Padding="12,6" Margin="0,0,10,0">
+                        <TextBlock x:Name="lblScore" Text="Score: 0.0" Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                    <Border Background="{StaticResource AzulAccion}" CornerRadius="4" Padding="12,6" Margin="0,0,10,0">
+                        <TextBlock x:Name="lblType" Text="TV" Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                    <Border Background="#444" CornerRadius="4" Padding="12,6">
+                        <TextBlock x:Name="lblYear" Text="2000" Foreground="White" FontWeight="Bold"/>
+                    </Border>
+                </StackPanel>
+
+                <Separator Background="#333" Margin="0,0,0,25"/>
+
+                <Grid Margin="0,0,0,25">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="100"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Episodios:" FontWeight="Bold" Foreground="#777" Margin="0,0,0,10"/>
+                    <TextBlock Grid.Row="0" Grid.Column="1" x:Name="lblEpisodios" Text="-" Foreground="{StaticResource TextoPrincipal}"/>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Estudio:" FontWeight="Bold" Foreground="#777" Margin="0,0,0,10"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1" x:Name="lblStudio" Text="-" Foreground="{StaticResource TextoPrincipal}"/>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Géneros:" FontWeight="Bold" Foreground="#777" Margin="0,0,0,10"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1" x:Name="lblGenres" Text="-" Foreground="{StaticResource TextoPrincipal}" TextWrapping="Wrap"/>
+                </Grid>
+
+                <TextBlock Text="SINOPSIS" FontSize="16" FontWeight="Bold" Foreground="{StaticResource AzulAccion}" Margin="0,0,0,10"/>
+                <TextBlock x:Name="txtDesc" Text="..." FontSize="15" Foreground="#CCC" TextWrapping="Wrap" LineHeight="24"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
