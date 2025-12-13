@@ -253,25 +253,24 @@ async Task CrearAnime()
     
     var anime = new Anime();
     
-    Console.Write("ID (número único): ");
-    if (!int.TryParse(Console.ReadLine(), out int id))
-    {
-        Console.WriteLine("\nID inválido.");
-        return;
-    }
-    anime.MyAnimeListId = id;
+    // ID único basado en timestamp Unix
+    int idUnico = (int)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+    if (idUnico < 0) idUnico *= -1;
+    anime.MyAnimeListId = idUnico;
+    
+    Console.WriteLine($"ID generado automáticamente: {idUnico}");
     
     anime.Title = LeerStringObligatorio("Título");
     anime.Description = LeerString("Descripción", "Sin descripción");
     anime.ImageUrl = LeerString("URL Imagen", "");
-    anime.Type = LeerString("Tipo (TV, Movie, OVA)", "TV");
+    anime.Type = LeerTipoAnime("Tipo", "TV");
     anime.Status = LeerString("Estado", "Finished Airing");
     anime.Premiered = LeerString("Estreno (ej: Winter 2020)", "");
     anime.Genres = LeerString("Géneros (separados por coma)", "Action");
     anime.Studios = LeerString("Estudios", "");
-    anime.Episodes = LeerDouble("Episodios", 12);
-    anime.ReleasedYear = LeerDouble("Año", 2020);
-    anime.Score = LeerDouble("Puntuación (0-10)", 7.0);
+    anime.Episodes = LeerEpisodios("Episodios", 12);
+    anime.ReleasedYear = LeerAnio("Año", 2020);
+    anime.Score = LeerScore("Puntuación", 7.0);
     
     var response = await client.PostAsJsonAsync("/api/Animes", anime);
     
@@ -561,6 +560,124 @@ int? LeerInt(string nombreCampo, int? valorActual)
         {
             Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine($"Error: Debes introducir un número entero.");
+            Console.ResetColor();
+        }
+    }
+}
+
+string LeerTipoAnime(string campo, string valorActual)
+{
+    var tiposValidos = new[] { "TV", "Movie", "OVA", "ONA", "Special", "Music" };
+    
+    while (true)
+    {
+        Console.Write($"{campo} [{valorActual}] (TV, Movie, OVA, ONA, Special, Music): ");
+        string input = Console.ReadLine();
+        
+        if (string.IsNullOrWhiteSpace(input)) return valorActual;
+        
+        // Buscar coincidencia ignorando mayúsculas/minúsculas
+        foreach (var tipo in tiposValidos)
+        {
+            if (tipo.Equals(input.Trim(), StringComparison.OrdinalIgnoreCase))
+            {
+                return tipo; // Devuelve el tipo con formato correcto
+            }
+        }
+        
+        Console.ForegroundColor = ConsoleColor.Red;
+        Console.WriteLine("Error: Tipo no válido. Valores aceptados: TV, Movie, OVA, ONA, Special, Music.");
+        Console.ResetColor();
+    }
+}
+
+double? LeerAnio(string campo, double? valorActual)
+{
+    int anioActual = DateTime.Now.Year;
+    int anioMinimo = 1900;
+    int anioMaximo = anioActual + 5;
+    
+    while (true)
+    {
+        Console.Write($"{campo} [{valorActual}] ({anioMinimo}-{anioMaximo}): ");
+        string input = Console.ReadLine();
+        
+        if (string.IsNullOrWhiteSpace(input)) return valorActual;
+        
+        input = input.Replace('.', ',');
+        
+        if (double.TryParse(input, out double anio))
+        {
+            if (anio < anioMinimo || anio > anioMaximo)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine($"Error: El año debe estar entre {anioMinimo} y {anioMaximo}.");
+                Console.ResetColor();
+            }
+            else return anio;
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Error: Debes introducir un año válido.");
+            Console.ResetColor();
+        }
+    }
+}
+
+double? LeerScore(string campo, double? valorActual)
+{
+    while (true)
+    {
+        Console.Write($"{campo} [{valorActual}] (0-10): ");
+        string input = Console.ReadLine();
+        
+        if (string.IsNullOrWhiteSpace(input)) return valorActual;
+        
+        input = input.Replace('.', ',');
+        
+        if (double.TryParse(input, out double score))
+        {
+            if (score < 0 || score > 10)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Error: La puntuación debe estar entre 0 y 10.");
+                Console.ResetColor();
+            }
+            else return score;
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Error: Debes introducir un número válido.");
+            Console.ResetColor();
+        }
+    }
+}
+
+double? LeerEpisodios(string campo, double? valorActual)
+{
+    while (true)
+    {
+        Console.Write($"{campo} [{valorActual}]: ");
+        string input = Console.ReadLine();
+        
+        if (string.IsNullOrWhiteSpace(input)) return valorActual;
+        
+        if (int.TryParse(input, out int episodios))
+        {
+            if (episodios < 0)
+            {
+                Console.ForegroundColor = ConsoleColor.Red;
+                Console.WriteLine("Error: Los episodios no pueden ser negativos.");
+                Console.ResetColor();
+            }
+            else return episodios;
+        }
+        else
+        {
+            Console.ForegroundColor = ConsoleColor.Red;
+            Console.WriteLine("Error: Debes introducir un número entero.");
             Console.ResetColor();
         }
     }

@@ -80,7 +80,9 @@ namespace Frontend.WPF
             bool exito;
             if (esNuevo)
             {
-                animeActual.MyAnimeListId = new Random().Next(100000, 999999);
+                int idUnico = (int)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+                if (idUnico < 0) idUnico *= -1;
+                animeActual.MyAnimeListId = idUnico;
                 exito = await ApiService.CreateAnimeAsync(animeActual);
             }
             else
