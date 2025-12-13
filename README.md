@@ -46,8 +46,50 @@ El proyecto cuenta con tres aplicaciones cliente que consumen la misma API:
 
 ### Configuración
 1. Navega a `Backend.API/appsettings.json`.
-2. Configura la cadena de conexión `DefaultConnection` para tu base de datos MySQL (si aplica).
-3. Verifica la configuración `PersistenceMode` (Memory / Database).
+2. Configura la cadena de conexión `MySqlConnection` para tu base de datos MySQL (si aplica).
+3. Verifica la configuración `UseMySQL` (`true` para MySQL / `false` para Memoria).
+
+### Creación de la Base de Datos (Requerido para modo MySQL)
+
+> **IMPORTANTE**: Si vas a usar el modo MySQL (`"UseMySQL": true`), debes crear la base de datos antes de iniciar la aplicación. De lo contrario, el sistema dará error al intentar conectarse.
+
+Ejecuta el siguiente script en tu servidor MySQL:
+
+```sql
+-- Crear la base de datos
+DROP DATABASE IF EXISTS AnimeDB;
+CREATE DATABASE AnimeDB;
+USE AnimeDB;
+
+-- Tabla de Animes
+CREATE TABLE Animes (
+    MyAnimeListId INT PRIMARY KEY,
+    Title VARCHAR(255),
+    Description TEXT,
+    ImageUrl VARCHAR(500),
+    Type VARCHAR(50),
+    Episodes DOUBLE,
+    Status VARCHAR(100),
+    Premiered VARCHAR(100),
+    ReleasedYear DOUBLE,
+    Genres VARCHAR(500),
+    Studios VARCHAR(255),
+    Score DOUBLE,
+    Popularity INT
+);
+
+-- Tabla de Usuarios
+CREATE TABLE Users (
+    Id INT AUTO_INCREMENT PRIMARY KEY,
+    Username VARCHAR(100) NOT NULL UNIQUE,
+    Password VARCHAR(255) NOT NULL,
+    Role VARCHAR(50) DEFAULT 'User'
+);
+
+-- Usuario Administrador (password: root)
+INSERT INTO Users (Username, Password, Role) 
+VALUES ('root', '4813494d137e1631bba301d5acab6e7bb7aa74ce1185d456565ef51d737677b2', 'Admin');
+```
 
 ### Ejecución
 1. **Iniciar Backend**:
